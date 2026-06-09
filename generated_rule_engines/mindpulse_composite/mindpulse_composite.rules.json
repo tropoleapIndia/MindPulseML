@@ -1,0 +1,13 @@
+{
+  "engine_id": "mindpulse_composite",
+  "version": "1.0.0",
+  "description": "Production ensemble: cascade + weighted tie-break + event escalation + session fusion.",
+  "granularity": "row|session",
+  "pipeline": [
+    "threshold_cascade",
+    "weighted_score (tie-break if confidence < 0.65)",
+    "event_cascade",
+    "session_aggregate (session mode)"
+  ],
+  "default": true
+}

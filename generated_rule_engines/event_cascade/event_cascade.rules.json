@@ -1,0 +1,34 @@
+{
+  "engine_id": "event_cascade",
+  "version": "1.0.0",
+  "description": "Escalation ladder for real-time alerts.",
+  "granularity": "row",
+  "extends": "threshold_cascade",
+  "alert_levels": [
+    {
+      "level": 3,
+      "event": "event_stress_onset_flag",
+      "output": {
+        "physical_state": "Stressed",
+        "stress_label": "high"
+      }
+    },
+    {
+      "level": 2,
+      "events": [
+        "event_hrv_drop_flag",
+        "event_hr_spike_flag"
+      ],
+      "output": {
+        "stress_label": "elevated"
+      }
+    },
+    {
+      "level": 1,
+      "event": "event_emotion_spike_flag",
+      "output": {
+        "note": "emotion alert only"
+      }
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "engine_id": "threshold_cascade",
+  "version": "1.0.0",
+  "description": "Ordered clinical-style rules on vitals and encoded states.",
+  "granularity": "row",
+  "required_inputs": [
+    "heart_rate_bpm",
+    "hrv_rmssd_ms",
+    "focus_index",
+    "mental_load_encoded",
+    "autonomic_state_encoded",
+    "autonomic_stability_encoded",
+    "sensor_confidence",
+    "spo2_valid_flag",
+    "emotion_happy",
+    "emotion_anger",
+    "emotion_sadness",
+    "emotion_neutral",
+    "valence_score",
+    "dominant_emotion_encoded",
+    "event_stress_onset_flag"
+  ],
+  "rules": [
+    {
+      "id": "physical_stress_signature",
+      "priority": 1,
+      "target": "physical_state",
+      "conditions": [
+        {
+          "field": "hrv_rmssd_ms",
+          "op": "<=",
+          "value": 41.0
+        },
+        {
+          "field": "mental_load_encoded",
+          "op": ">=",
+          "value": 2
+        },
+        {
+          "field": "_or",
+          "conditions": [
+            {
+              "field": "heart_rate_bpm",
+              "op": ">=",
+              "value": 91.5
+            },
+            {
+              "field": "focus_index",
+              "op": "<=",
+              "value": 60.0
+            }
+          ]
+        }
+      ],
+      "output": "Stressed",
+      "explanation": "HRV is suppressed, mental load is high, and heart rate or focus indicate strain."
+    },
+    {
+      "id": "physical_focused_signature",
+      "priority": 2,
+      "target": "physical_state",
+      "conditions": [
+        {
+          "field": "focus_index",
+          "op": ">=",
+          "value": 75.0
+        },
+        {
+          "field": "hrv_rmssd_ms",
+          "op": ">=",
+          "value": 51.0
+        },
+        {
+          "field": "mental_load_encoded",
+          "op": "==",
+          "value": 0
+        }
+      ],
+      "output": "Focused",
+      "explanation": "Focus and HRV are in the focused range with low mental load."
+    },
+    {
+      "id": "stress_high",
+      "priority": 1,
+      "target": "stress_label",
+      "conditions": [
+        {
+          "field": "_or",
+          "conditions": [
+            {
+              "field": "physical_state",
+              "op": "==",
+              "value": "Stressed"
+            },
+            {
+              "field": "event_stress_onset_flag",
+              "op": "==",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "output": "high",
+      "explanation": "Physical stress state or stress-onset event detected."
+    },
+    {
+      "id": "emotion_positive",
+      "priority": 1,
+      "target": "emotional_state",
+      "conditions": [
+        {
+          "field": "emotion_happy",
+          "op": ">=",
+          "value": 0.4
+        }
+      ],
+      "output": "Positive",
+      "explanation": "Happy emotion probability or positive valence exceeds threshold."
+    },
+    {
+      "id": "emotion_negative",
+      "priority": 2,
+      "target": "emotional_state",
+      "conditions": [
+        {
+          "field": "emotion_anger",
+          "op": ">=",
+          "value": 0.5
+        }
+      ],
+      "output": "Negative",
+      "explanation": "Negative emotion probabilities dominate over neutral."
+    }
+  ]
+}

@@ -1,0 +1,345 @@
+[
+  {
+    "engine": "threshold_cascade",
+    "level": "row",
+    "n": 8656,
+    "physical_accuracy_pct": 95.53,
+    "stress_accuracy_pct": 95.53,
+    "emotional_accuracy_pct": 97.17,
+    "confusion_physical": {
+      "Focused": {
+        "Focused": 8120,
+        "Stressed": 387
+      },
+      "Stressed": {
+        "Focused": 0,
+        "Stressed": 149
+      }
+    },
+    "confusion_stress": {
+      "elevated": {
+        "high": 107,
+        "low": 280
+      },
+      "high": {
+        "high": 149,
+        "low": 0
+      },
+      "low": {
+        "high": 0,
+        "low": 8120
+      }
+    },
+    "confusion_emotional": {
+      "Negative": {
+        "Negative": 31,
+        "Neutral": 0,
+        "Positive": 0
+      },
+      "Neutral": {
+        "Negative": 0,
+        "Neutral": 7876,
+        "Positive": 0
+      },
+      "Positive": {
+        "Negative": 1,
+        "Neutral": 244,
+        "Positive": 504
+      }
+    }
+  },
+  {
+    "engine": "weighted_score",
+    "level": "row",
+    "n": 8656,
+    "physical_accuracy_pct": 95.53,
+    "stress_accuracy_pct": 98.76,
+    "emotional_accuracy_pct": 97.17,
+    "confusion_physical": {
+      "Focused": {
+        "Focused": 8120,
+        "Stressed": 0
+      },
+      "Recovery": {
+        "Focused": 0,
+        "Stressed": 387
+      },
+      "Stressed": {
+        "Focused": 0,
+        "Stressed": 149
+      }
+    },
+    "confusion_stress": {
+      "high": {
+        "high": 149,
+        "low": 0
+      },
+      "low": {
+        "high": 107,
+        "low": 8400
+      }
+    },
+    "confusion_emotional": {
+      "Negative": {
+        "Negative": 31,
+        "Neutral": 0,
+        "Positive": 0
+      },
+      "Neutral": {
+        "Negative": 0,
+        "Neutral": 7876,
+        "Positive": 0
+      },
+      "Positive": {
+        "Negative": 1,
+        "Neutral": 244,
+        "Positive": 504
+      }
+    }
+  },
+  {
+    "engine": "event_cascade",
+    "level": "row",
+    "n": 8656,
+    "physical_accuracy_pct": 95.53,
+    "stress_accuracy_pct": 95.53,
+    "emotional_accuracy_pct": 97.17,
+    "confusion_physical": {
+      "Focused": {
+        "Focused": 8120,
+        "Stressed": 387
+      },
+      "Stressed": {
+        "Focused": 0,
+        "Stressed": 149
+      }
+    },
+    "confusion_stress": {
+      "elevated": {
+        "high": 107,
+        "low": 280
+      },
+      "high": {
+        "high": 149,
+        "low": 0
+      },
+      "low": {
+        "high": 0,
+        "low": 8120
+      }
+    },
+    "confusion_emotional": {
+      "Negative": {
+        "Negative": 31,
+        "Neutral": 0,
+        "Positive": 0
+      },
+      "Neutral": {
+        "Negative": 0,
+        "Neutral": 7876,
+        "Positive": 0
+      },
+      "Positive": {
+        "Negative": 1,
+        "Neutral": 244,
+        "Positive": 504
+      }
+    }
+  },
+  {
+    "engine": "mindpulse_composite",
+    "level": "row",
+    "n": 8656,
+    "physical_accuracy_pct": 95.53,
+    "stress_accuracy_pct": 98.35,
+    "emotional_accuracy_pct": 97.17,
+    "confusion_physical": {
+      "Focused": {
+        "Focused": 8120,
+        "Stressed": 36
+      },
+      "Recovery": {
+        "Focused": 0,
+        "Stressed": 351
+      },
+      "Stressed": {
+        "Focused": 0,
+        "Stressed": 149
+      }
+    },
+    "confusion_stress": {
+      "elevated": {
+        "high": 0,
+        "low": 36
+      },
+      "high": {
+        "high": 149,
+        "low": 0
+      },
+      "low": {
+        "high": 107,
+        "low": 8364
+      }
+    },
+    "confusion_emotional": {
+      "Negative": {
+        "Negative": 31,
+        "Neutral": 0,
+        "Positive": 0
+      },
+      "Neutral": {
+        "Negative": 0,
+        "Neutral": 7876,
+        "Positive": 0
+      },
+      "Positive": {
+        "Negative": 1,
+        "Neutral": 244,
+        "Positive": 504
+      }
+    }
+  },
+  {
+    "engine": "session_aggregate",
+    "level": "session",
+    "n": 58,
+    "physical_accuracy_pct": 94.83,
+    "stress_accuracy_pct": 94.83,
+    "emotional_accuracy_pct": 87.93,
+    "confusion_physical": {
+      "Focused": {
+        "Focused": 54,
+        "Stressed": 3
+      },
+      "Stressed": {
+        "Focused": 0,
+        "Stressed": 1
+      }
+    },
+    "confusion_stress": {
+      "elevated": {
+        "high": 1,
+        "low": 2
+      },
+      "high": {
+        "high": 1,
+        "low": 0
+      },
+      "low": {
+        "high": 0,
+        "low": 54
+      }
+    },
+    "confusion_emotional": {
+      "Neutral": {
+        "Neutral": 50,
+        "Positive": 1
+      },
+      "Positive": {
+        "Neutral": 6,
+        "Positive": 1
+      }
+    }
+  },
+  {
+    "engine": "mindpulse_composite",
+    "level": "session",
+    "n": 58,
+    "physical_accuracy_pct": 94.83,
+    "stress_accuracy_pct": 98.28,
+    "emotional_accuracy_pct": 87.93,
+    "confusion_physical": {
+      "Focused": {
+        "Focused": 54,
+        "Stressed": 0
+      },
+      "Recovery": {
+        "Focused": 0,
+        "Stressed": 3
+      },
+      "Stressed": {
+        "Focused": 0,
+        "Stressed": 1
+      }
+    },
+    "confusion_stress": {
+      "high": {
+        "high": 1,
+        "low": 0
+      },
+      "low": {
+        "high": 1,
+        "low": 56
+      }
+    },
+    "confusion_emotional": {
+      "Neutral": {
+        "Neutral": 50,
+        "Positive": 1
+      },
+      "Positive": {
+        "Neutral": 6,
+        "Positive": 1
+      }
+    }
+  },
+  {
+    "engine": "mindpulse_composite",
+    "level": "row",
+    "n": 43289,
+    "physical_accuracy_pct": 97.24,
+    "stress_accuracy_pct": 98.23,
+    "emotional_accuracy_pct": 96.6,
+    "confusion_physical": {
+      "Focused": {
+        "Focused": 41072,
+        "Recovery": 18,
+        "Stressed": 463
+      },
+      "Recovery": {
+        "Focused": 147,
+        "Recovery": 0,
+        "Stressed": 567
+      },
+      "Stressed": {
+        "Focused": 0,
+        "Recovery": 0,
+        "Stressed": 1022
+      }
+    },
+    "confusion_stress": {
+      "elevated": {
+        "elevated": 18,
+        "high": 155,
+        "low": 473
+      },
+      "high": {
+        "elevated": 0,
+        "high": 1004,
+        "low": 0
+      },
+      "low": {
+        "elevated": 33,
+        "high": 107,
+        "low": 41499
+      }
+    },
+    "confusion_emotional": {
+      "Negative": {
+        "Negative": 418,
+        "Neutral": 0,
+        "Positive": 0
+      },
+      "Neutral": {
+        "Negative": 0,
+        "Neutral": 38610,
+        "Positive": 0
+      },
+      "Positive": {
+        "Negative": 3,
+        "Neutral": 1467,
+        "Positive": 2791
+      }
+    }
+  }
+]

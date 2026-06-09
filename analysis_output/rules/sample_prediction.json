@@ -1,0 +1,18 @@
+{
+  "physical_state": "Stressed",
+  "stress_label": "high",
+  "emotional_state": "Neutral",
+  "confidence": 0.87,
+  "engine": "mindpulse_composite",
+  "fired_rules": [
+    "physical_stress_signature",
+    "stress_high_physical_or_onset",
+    "emotion_neutral_default",
+    "event_stress_onset"
+  ],
+  "scores": {
+    "stress_score": 0.6055,
+    "physical_score": 0.6512,
+    "alert_level": 3.0
+  }
+}

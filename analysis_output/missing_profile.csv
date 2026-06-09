@@ -1,0 +1,13 @@
+,missing_count,missing_pct
+signal_quality_index,43289,100.0
+activity_level,43289,100.0
+lag_hrv_3,873,2.02
+lag_emotion_valence_3,873,2.02
+lag_emotion_valence_2,582,1.34
+lag_hrv_2,582,1.34
+hrv_slope,582,1.34
+hrv_delta,291,0.67
+hr_delta,291,0.67
+focus_delta,291,0.67
+lag_hrv_1,291,0.67
+lag_emotion_valence_1,291,0.67

@@ -1,0 +1,543 @@
+{
+  "stressed_row": {
+    "prediction": {
+      "physical_state": "Stressed",
+      "stress_label": "high",
+      "emotional_state": "Neutral",
+      "confidence": 0.87,
+      "engine": "mindpulse_composite",
+      "fired_rules": [
+        "physical_stress_signature",
+        "stress_high_physical_or_onset",
+        "emotion_neutral_default",
+        "event_stress_onset"
+      ],
+      "scores": {
+        "stress_score": 0.6055,
+        "physical_score": 0.6512,
+        "alert_level": 3.0
+      }
+    },
+    "narrative": "Assessment: Stressed physiology \u00b7 high stress \u00b7 Neutral emotion. Primary drivers: Heart rate is 110 bpm (cohort median 72) \u2014 elevated HR is linked to higher stress in pilot data.; hr_rolling_mean_3s contributes to the stress assessment (toward stress).; Sensor confidence contributes to the stress assessment (toward stress). Key rule: HRV is suppressed, mental load is high, and heart rate or focus indicate strain. Suggestion: Take a 2\u20135 minute paced-breathing break (\u22486 breaths/min). Insight: If HRV rose above 51 ms (focused baseline), stress severity would likely decrease.",
+    "headline": "Stressed physiology \u00b7 high stress \u00b7 Neutral emotion",
+    "confidence_rationale": "Model confidence is 87%. Sensor confidence supports this reading. 4 rules aligned, strengthening the conclusion.",
+    "fired_rules": [
+      {
+        "rule_id": "physical_stress_signature",
+        "text": "HRV is suppressed, mental load is high, and heart rate or focus indicate strain."
+      },
+      {
+        "rule_id": "stress_high_physical_or_onset",
+        "text": "Physical stress state or stress-onset event detected."
+      },
+      {
+        "rule_id": "emotion_neutral_default",
+        "text": "No strong positive or negative emotion signal."
+      },
+      {
+        "rule_id": "event_stress_onset",
+        "text": "Stress-onset event flag raised (level 3 alert)."
+      }
+    ],
+    "feature_contributions": [
+      {
+        "feature": "heart_rate_bpm",
+        "label": "Heart rate",
+        "value": 110.0,
+        "cohort_median": 72.0,
+        "deviation": "+53% vs cohort median (72.0)",
+        "direction": "toward_stress",
+        "weight": 0.8365,
+        "contribution_score": 2.5095,
+        "explanation": "Heart rate is 110 bpm (cohort median 72) \u2014 elevated HR is linked to higher stress in pilot data."
+      },
+      {
+        "feature": "hr_rolling_mean_3s",
+        "label": "Hr Rolling Mean 3S",
+        "value": 110.0,
+        "cohort_median": 72.0,
+        "deviation": "+53% vs cohort median (72.0)",
+        "direction": "toward_stress",
+        "weight": 0.8365,
+        "contribution_score": 2.5095,
+        "explanation": "hr_rolling_mean_3s contributes to the stress assessment (toward stress)."
+      },
+      {
+        "feature": "sensor_confidence",
+        "label": "Sensor confidence",
+        "value": 73.0,
+        "cohort_median": 90.0,
+        "deviation": "-19% vs cohort median (90.0)",
+        "direction": "toward_stress",
+        "weight": 0.5751,
+        "contribution_score": 1.7253,
+        "explanation": "Sensor confidence contributes to the stress assessment (toward stress)."
+      },
+      {
+        "feature": "focus_index",
+        "label": "Focus index",
+        "value": 36.0,
+        "cohort_median": 85.0,
+        "deviation": "-58% vs cohort median (85.0)",
+        "direction": "toward_stress",
+        "weight": 0.56,
+        "contribution_score": 1.68,
+        "explanation": "Focus index is 36 (cohort median 85) \u2014 lower focus aligns with strained physiology."
+      },
+      {
+        "feature": "hrv_rmssd_ms",
+        "label": "HRV (RMSSD)",
+        "value": 22.0,
+        "cohort_median": 60.0,
+        "deviation": "-63% vs cohort median (60.0)",
+        "direction": "toward_stress",
+        "weight": 0.5369,
+        "contribution_score": 1.6107,
+        "explanation": "HRV (RMSSD) is 22 ms (cohort median 60) \u2014 lower HRV indicates reduced parasympathetic activity."
+      },
+      {
+        "feature": "autonomic_stability_encoded",
+        "label": "Autonomic stability",
+        "value": 0.0,
+        "cohort_median": 2.0,
+        "deviation": "-100% vs cohort median (2.0)",
+        "direction": "toward_stress",
+        "weight": 0.7627,
+        "contribution_score": 1.5254,
+        "explanation": "Autonomic stability contributes to the stress assessment (toward stress)."
+      },
+      {
+        "feature": "mental_load_encoded",
+        "label": "Mental load",
+        "value": 2.0,
+        "cohort_median": 0.1,
+        "deviation": "+1928% vs cohort median (0.1)",
+        "direction": "toward_stress",
+        "weight": 0.7452,
+        "contribution_score": 1.4169,
+        "explanation": "Mental load is high (encoded 2)."
+      },
+      {
+        "feature": "event_stress_onset_flag",
+        "label": "Stress onset event",
+        "value": 1.0,
+        "cohort_median": 0.02,
+        "deviation": "+4137% vs cohort median (0.0)",
+        "direction": "toward_stress",
+        "weight": 0.8789,
+        "contribution_score": 0.8582,
+        "explanation": "Stress onset event fired \u2014 temporal detector flagged an abrupt physiological shift."
+      }
+    ],
+    "threshold_checks": [
+      {
+        "check": "hrv_stress",
+        "label": "HRV",
+        "value": 22.0,
+        "operator": "<=",
+        "threshold": 41.0,
+        "passed": true,
+        "unit": " ms",
+        "message": "HRV 22.0 ms is within \u2264 41.0 ms stress band"
+      },
+      {
+        "check": "hr_stress",
+        "label": "Heart rate",
+        "value": 110.0,
+        "operator": ">=",
+        "threshold": 91.5,
+        "passed": true,
+        "unit": " bpm",
+        "message": "Heart rate 110.0 bpm is within \u2265 91.5 bpm stress band"
+      },
+      {
+        "check": "focus_low",
+        "label": "Focus",
+        "value": 36.0,
+        "operator": "<=",
+        "threshold": 60.0,
+        "passed": true,
+        "unit": "",
+        "message": "Focus 36.0 is within \u2264 60.0 stress band"
+      },
+      {
+        "check": "mental_load",
+        "label": "Mental load",
+        "value": 2.0,
+        "operator": ">=",
+        "threshold": 2,
+        "passed": true,
+        "unit": "",
+        "message": "Mental load 2.0 is within \u2265 2.0 stress band"
+      }
+    ],
+    "counterfactuals": [
+      "If HRV rose above 51 ms (focused baseline), stress severity would likely decrease.",
+      "If heart rate settled below 78 bpm, elevated stress might resolve.",
+      "If focus index recovered above 75, physical state may return to Focused."
+    ],
+    "recommendations": [
+      "Take a 2\u20135 minute paced-breathing break (\u22486 breaths/min).",
+      "Reduce cognitive load if possible; defer non-urgent tasks.",
+      "Check posture and wrist-band contact for signal quality."
+    ],
+    "metadata": {
+      "model_version": "1.0.0",
+      "engine_id": "mindpulse_composite",
+      "primary_target": "stress",
+      "analysis_sources": [
+        "numeric_summary.csv",
+        "target_correlations_row.csv",
+        "analysis_snapshot.json"
+      ],
+      "generated_at": "2026-06-09T14:29:46.315518+00:00"
+    }
+  },
+  "focused_row": {
+    "prediction": {
+      "physical_state": "Focused",
+      "stress_label": "low",
+      "emotional_state": "Neutral",
+      "confidence": 0.9,
+      "engine": "mindpulse_composite",
+      "fired_rules": [
+        "physical_focused_signature",
+        "emotion_neutral_default"
+      ],
+      "scores": {
+        "stress_score": 0.016,
+        "physical_score": 0.0683,
+        "alert_level": 0.0
+      }
+    },
+    "narrative": "Assessment: Focused physiology \u00b7 low stress \u00b7 Neutral emotion. Primary drivers: Mental load is low (encoded 0).; Stress onset event contributes to the stress assessment (toward calm).; Heart rate is 72 bpm (cohort median 72) \u2014 elevated HR is linked to higher stress in pilot data. Key rule: Focus and HRV are in the focused range with low mental load. Suggestion: Maintain current rhythm \u2014 vitals support sustained focus. Insight: Vitals are in a stable band \u2014 maintaining breathing and posture helps sustain this state.",
+    "headline": "Focused physiology \u00b7 low stress \u00b7 Neutral emotion",
+    "confidence_rationale": "Model confidence is 90%. 4 vital(s) crossed stress thresholds (HRV, Heart rate, Focus, Mental load). Sensor confidence supports this reading.",
+    "fired_rules": [
+      {
+        "rule_id": "physical_focused_signature",
+        "text": "Focus and HRV are in the focused range with low mental load."
+      },
+      {
+        "rule_id": "emotion_neutral_default",
+        "text": "No strong positive or negative emotion signal."
+      }
+    ],
+    "feature_contributions": [
+      {
+        "feature": "mental_load_encoded",
+        "label": "Mental load",
+        "value": 0.0,
+        "cohort_median": 0.1,
+        "deviation": "-100% vs cohort median (0.1)",
+        "direction": "toward_calm",
+        "weight": 0.7452,
+        "contribution_score": 0.0735,
+        "explanation": "Mental load is low (encoded 0)."
+      },
+      {
+        "feature": "event_stress_onset_flag",
+        "label": "Stress onset event",
+        "value": 0.0,
+        "cohort_median": 0.02,
+        "deviation": "-100% vs cohort median (0.0)",
+        "direction": "toward_calm",
+        "weight": 0.8789,
+        "contribution_score": 0.0207,
+        "explanation": "Stress onset event contributes to the stress assessment (toward calm)."
+      },
+      {
+        "feature": "heart_rate_bpm",
+        "label": "Heart rate",
+        "value": 72.0,
+        "cohort_median": 72.0,
+        "deviation": "+0% vs cohort median (72.0)",
+        "direction": "toward_calm",
+        "weight": 0.8365,
+        "contribution_score": 0.0,
+        "explanation": "Heart rate is 72 bpm (cohort median 72) \u2014 elevated HR is linked to higher stress in pilot data."
+      },
+      {
+        "feature": "hr_rolling_mean_3s",
+        "label": "Hr Rolling Mean 3S",
+        "value": 72.0,
+        "cohort_median": 72.0,
+        "deviation": "+0% vs cohort median (72.0)",
+        "direction": "toward_calm",
+        "weight": 0.8365,
+        "contribution_score": 0.0,
+        "explanation": "hr_rolling_mean_3s contributes to the stress assessment (toward calm)."
+      },
+      {
+        "feature": "calories_active",
+        "label": "Calories Active",
+        "value": 320.0,
+        "cohort_median": 320.0,
+        "deviation": "+0% vs cohort median (320.0)",
+        "direction": "toward_calm",
+        "weight": 0.8353,
+        "contribution_score": 0.0,
+        "explanation": "calories_active contributes to the stress assessment (toward calm)."
+      },
+      {
+        "feature": "autonomic_stability_encoded",
+        "label": "Autonomic stability",
+        "value": 2.0,
+        "cohort_median": 2.0,
+        "deviation": "+0% vs cohort median (2.0)",
+        "direction": "toward_calm",
+        "weight": 0.7627,
+        "contribution_score": 0.0,
+        "explanation": "Autonomic stability contributes to the stress assessment (toward calm)."
+      },
+      {
+        "feature": "sensor_confidence",
+        "label": "Sensor confidence",
+        "value": 90.0,
+        "cohort_median": 90.0,
+        "deviation": "+0% vs cohort median (90.0)",
+        "direction": "toward_calm",
+        "weight": 0.5751,
+        "contribution_score": 0.0,
+        "explanation": "Sensor confidence contributes to the stress assessment (toward calm)."
+      },
+      {
+        "feature": "focus_index",
+        "label": "Focus index",
+        "value": 85.0,
+        "cohort_median": 85.0,
+        "deviation": "+0% vs cohort median (85.0)",
+        "direction": "toward_calm",
+        "weight": 0.56,
+        "contribution_score": 0.0,
+        "explanation": "Focus index is 85 (cohort median 85) \u2014 lower focus aligns with strained physiology."
+      }
+    ],
+    "threshold_checks": [
+      {
+        "check": "hrv_stress",
+        "label": "HRV",
+        "value": 60.0,
+        "operator": "<=",
+        "threshold": 41.0,
+        "passed": false,
+        "unit": " ms",
+        "message": "HRV 60.0 ms is outside \u2264 41.0 ms stress band"
+      },
+      {
+        "check": "hr_stress",
+        "label": "Heart rate",
+        "value": 72.0,
+        "operator": ">=",
+        "threshold": 91.5,
+        "passed": false,
+        "unit": " bpm",
+        "message": "Heart rate 72.0 bpm is outside \u2265 91.5 bpm stress band"
+      },
+      {
+        "check": "focus_low",
+        "label": "Focus",
+        "value": 85.0,
+        "operator": "<=",
+        "threshold": 60.0,
+        "passed": false,
+        "unit": "",
+        "message": "Focus 85.0 is outside \u2264 60.0 stress band"
+      },
+      {
+        "check": "mental_load",
+        "label": "Mental load",
+        "value": 0.0,
+        "operator": ">=",
+        "threshold": 2,
+        "passed": false,
+        "unit": "",
+        "message": "Mental load 0.0 is outside \u2265 2.0 stress band"
+      }
+    ],
+    "counterfactuals": [
+      "Vitals are in a stable band \u2014 maintaining breathing and posture helps sustain this state."
+    ],
+    "recommendations": [
+      "Maintain current rhythm \u2014 vitals support sustained focus.",
+      "Short movement breaks every 45\u201360 minutes help preserve HRV."
+    ],
+    "metadata": {
+      "model_version": "1.0.0",
+      "engine_id": "mindpulse_composite",
+      "primary_target": "stress",
+      "analysis_sources": [
+        "numeric_summary.csv",
+        "target_correlations_row.csv",
+        "analysis_snapshot.json"
+      ],
+      "generated_at": "2026-06-09T14:29:46.316115+00:00"
+    }
+  },
+  "session": {
+    "prediction": {
+      "physical_state": "Focused",
+      "stress_label": "low",
+      "emotional_state": "Neutral",
+      "confidence": 0.59,
+      "engine": "mindpulse_composite+session",
+      "fired_rules": [
+        "session_focused_signature",
+        "emotion_neutral_default",
+        "composite_session_fusion"
+      ],
+      "scores": {
+        "hr_mean": 72.0,
+        "hrv_min": 60.0,
+        "focus_min": 85.0
+      }
+    },
+    "narrative": "Session summary (149 samples, ~60s): Assessment: Focused physiology \u00b7 low stress \u00b7 Neutral emotion. Primary drivers: Mental load is low (encoded 0).; Sensor confidence contributes to the stress assessment (toward calm).; Stress onset event contributes to the stress assessment (toward calm). Key rule: Session mean focus and HRV indicate focused state. Suggestion: Maintain current rhythm \u2014 vitals support sustained focus. Insight: Vitals are in a stable band \u2014 maintaining breathing and posture helps sustain this state.",
+    "headline": "Focused physiology \u00b7 low stress \u00b7 Neutral emotion",
+    "confidence_rationale": "Model confidence is 59%. 4 vital(s) crossed stress thresholds (HRV, Heart rate, Focus, Mental load). Sensor confidence supports this reading. 3 rules aligned, strengthening the conclusion.",
+    "fired_rules": [
+      {
+        "rule_id": "session_focused_signature",
+        "text": "Session mean focus and HRV indicate focused state."
+      },
+      {
+        "rule_id": "emotion_neutral_default",
+        "text": "No strong positive or negative emotion signal."
+      },
+      {
+        "rule_id": "composite_session_fusion",
+        "text": "Row-level and session-level predictions were fused."
+      }
+    ],
+    "feature_contributions": [
+      {
+        "feature": "mental_load_encoded",
+        "label": "Mental load",
+        "value": 0.0,
+        "cohort_median": 0.1,
+        "deviation": "-100% vs cohort median (0.1)",
+        "direction": "toward_calm",
+        "weight": 0.7452,
+        "contribution_score": 0.0735,
+        "explanation": "Mental load is low (encoded 0)."
+      },
+      {
+        "feature": "sensor_confidence",
+        "label": "Sensor confidence",
+        "value": 90.12,
+        "cohort_median": 90.0,
+        "deviation": "+0% vs cohort median (90.0)",
+        "direction": "toward_calm",
+        "weight": 0.5751,
+        "contribution_score": 0.0695,
+        "explanation": "Sensor confidence contributes to the stress assessment (toward calm)."
+      },
+      {
+        "feature": "event_stress_onset_flag",
+        "label": "Stress onset event",
+        "value": 0.0,
+        "cohort_median": 0.02,
+        "deviation": "-100% vs cohort median (0.0)",
+        "direction": "toward_calm",
+        "weight": 0.8789,
+        "contribution_score": 0.0207,
+        "explanation": "Stress onset event contributes to the stress assessment (toward calm)."
+      },
+      {
+        "feature": "heart_rate_bpm",
+        "label": "Heart rate",
+        "value": 72.0,
+        "cohort_median": 72.0,
+        "deviation": "+0% vs cohort median (72.0)",
+        "direction": "toward_calm",
+        "weight": 0.8365,
+        "contribution_score": 0.0,
+        "explanation": "Heart rate is 72 bpm (cohort median 72) \u2014 elevated HR is linked to higher stress in pilot data."
+      },
+      {
+        "feature": "focus_index",
+        "label": "Focus index",
+        "value": 85.0,
+        "cohort_median": 85.0,
+        "deviation": "+0% vs cohort median (85.0)",
+        "direction": "toward_calm",
+        "weight": 0.56,
+        "contribution_score": 0.0,
+        "explanation": "Focus index is 85 (cohort median 85) \u2014 lower focus aligns with strained physiology."
+      },
+      {
+        "feature": "hrv_rmssd_ms",
+        "label": "HRV (RMSSD)",
+        "value": 60.0,
+        "cohort_median": 60.0,
+        "deviation": "+0% vs cohort median (60.0)",
+        "direction": "toward_calm",
+        "weight": 0.5369,
+        "contribution_score": 0.0,
+        "explanation": "HRV (RMSSD) is 60 ms (cohort median 60) \u2014 lower HRV indicates reduced parasympathetic activity."
+      }
+    ],
+    "threshold_checks": [
+      {
+        "check": "hrv_stress",
+        "label": "HRV",
+        "value": 60.0,
+        "operator": "<=",
+        "threshold": 41.0,
+        "passed": false,
+        "unit": " ms",
+        "message": "HRV 60.0 ms is outside \u2264 41.0 ms stress band"
+      },
+      {
+        "check": "hr_stress",
+        "label": "Heart rate",
+        "value": 72.0,
+        "operator": ">=",
+        "threshold": 91.5,
+        "passed": false,
+        "unit": " bpm",
+        "message": "Heart rate 72.0 bpm is outside \u2265 91.5 bpm stress band"
+      },
+      {
+        "check": "focus_low",
+        "label": "Focus",
+        "value": 85.0,
+        "operator": "<=",
+        "threshold": 60.0,
+        "passed": false,
+        "unit": "",
+        "message": "Focus 85.0 is outside \u2264 60.0 stress band"
+      },
+      {
+        "check": "mental_load",
+        "label": "Mental load",
+        "value": 0.0,
+        "operator": ">=",
+        "threshold": 2,
+        "passed": false,
+        "unit": "",
+        "message": "Mental load 0.0 is outside \u2265 2.0 stress band"
+      }
+    ],
+    "counterfactuals": [
+      "Vitals are in a stable band \u2014 maintaining breathing and posture helps sustain this state."
+    ],
+    "recommendations": [
+      "Maintain current rhythm \u2014 vitals support sustained focus.",
+      "Short movement breaks every 45\u201360 minutes help preserve HRV."
+    ],
+    "metadata": {
+      "model_version": "1.0.0",
+      "engine_id": "mindpulse_composite",
+      "primary_target": "stress",
+      "analysis_sources": [
+        "numeric_summary.csv",
+        "target_correlations_row.csv",
+        "analysis_snapshot.json"
+      ],
+      "generated_at": "2026-06-09T14:29:46.357114+00:00",
+      "granularity": "session",
+      "session_rows": 149
+    }
+  }
+}

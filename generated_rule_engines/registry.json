@@ -1,0 +1,128 @@
+{
+  "product": "MindPulse Rule Engines",
+  "version": "1.0.0",
+  "generated_at": "2026-06-09T14:29:53.052905+00:00",
+  "default_engine": "mindpulse_composite",
+  "source_csv": "mindpulse-pilot-sessions-2026-06-09.csv",
+  "thresholds": {
+    "hrv_stress_max": 41.0,
+    "hrv_focused_min": 51.0,
+    "hr_stress_min": 91.5,
+    "hr_elevated_min": 78.0,
+    "focus_stress_max": 50.0,
+    "focus_elevated_max": 60.0,
+    "focus_focused_min": 75.0,
+    "spo2_low": 90.0,
+    "sensor_confidence_min": 70.0,
+    "mental_load_high": 2,
+    "mental_load_moderate": 1,
+    "autonomic_stressed": 2,
+    "autonomic_focused": 1,
+    "emotion_positive_happy_min": 0.4,
+    "emotion_negative_anger_min": 0.5,
+    "emotion_negative_sadness_min": 0.45,
+    "emotion_neutral_dominant_min": 0.55,
+    "valence_positive_min": 0.05,
+    "valence_negative_max": -0.05,
+    "stress_weights": {
+      "event_stress_onset_flag": 0.8789,
+      "heart_rate_bpm": 0.8365,
+      "hr_rolling_mean_3s": 0.8365,
+      "calories_active": 0.8353,
+      "autonomic_stability_encoded": 0.7627,
+      "mental_load_encoded": 0.7452,
+      "sensor_confidence": 0.5751,
+      "focus_index": 0.56
+    },
+    "physical_weights": {
+      "autonomic_stability_encoded": 0.9958,
+      "mental_load_encoded": 0.9519,
+      "sensor_confidence": 0.725,
+      "hrv_rmssd_ms": 0.7059,
+      "focus_index": 0.7058,
+      "lag_hrv_1": 0.695,
+      "event_stress_onset_flag": 0.6942,
+      "lag_hrv_2": 0.6839
+    },
+    "stress_score_high": 0.62,
+    "stress_score_elevated": 0.38,
+    "physical_score_stressed": 0.55
+  },
+  "engines": [
+    {
+      "id": "threshold_cascade",
+      "version": "1.0.0",
+      "description": "Ordered clinical-style rules on vitals and encoded states.",
+      "granularity": "row",
+      "default": false,
+      "path": "threshold_cascade/",
+      "rules_file": "threshold_cascade/threshold_cascade.rules.json",
+      "loader": "threshold_cascade/threshold_cascade_engine.py",
+      "evaluation": {
+        "physical_accuracy_pct": 95.53,
+        "stress_accuracy_pct": 95.53,
+        "emotional_accuracy_pct": 97.17
+      }
+    },
+    {
+      "id": "weighted_score",
+      "version": "1.0.0",
+      "description": "Correlation-weighted stress and physical scores from InitialAnalysis.",
+      "granularity": "row",
+      "default": false,
+      "path": "weighted_score/",
+      "rules_file": "weighted_score/weighted_score.rules.json",
+      "loader": "weighted_score/weighted_score_engine.py",
+      "evaluation": {
+        "physical_accuracy_pct": 95.53,
+        "stress_accuracy_pct": 98.76,
+        "emotional_accuracy_pct": 97.17
+      }
+    },
+    {
+      "id": "event_cascade",
+      "version": "1.0.0",
+      "description": "Escalation ladder for real-time alerts.",
+      "granularity": "row",
+      "default": false,
+      "path": "event_cascade/",
+      "rules_file": "event_cascade/event_cascade.rules.json",
+      "loader": "event_cascade/event_cascade_engine.py",
+      "evaluation": {
+        "physical_accuracy_pct": 95.53,
+        "stress_accuracy_pct": 95.53,
+        "emotional_accuracy_pct": 97.17
+      }
+    },
+    {
+      "id": "session_aggregate",
+      "version": "1.0.0",
+      "description": "Session-level min/mean rules (reduces row autocorrelation).",
+      "granularity": "session",
+      "default": false,
+      "path": "session_aggregate/",
+      "rules_file": "session_aggregate/session_aggregate.rules.json",
+      "loader": "session_aggregate/session_aggregate_engine.py",
+      "evaluation": {
+        "physical_accuracy_pct": 94.83,
+        "stress_accuracy_pct": 94.83,
+        "emotional_accuracy_pct": 87.93
+      }
+    },
+    {
+      "id": "mindpulse_composite",
+      "version": "1.0.0",
+      "description": "Production ensemble: cascade + weighted tie-break + event escalation + session fusion.",
+      "granularity": "row|session",
+      "default": true,
+      "path": "mindpulse_composite/",
+      "rules_file": "mindpulse_composite/mindpulse_composite.rules.json",
+      "loader": "mindpulse_composite/mindpulse_composite_engine.py",
+      "evaluation": {
+        "physical_accuracy_pct": 95.53,
+        "stress_accuracy_pct": 98.35,
+        "emotional_accuracy_pct": 97.17
+      }
+    }
+  ]
+}

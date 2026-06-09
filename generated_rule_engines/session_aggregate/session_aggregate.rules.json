@@ -1,0 +1,46 @@
+{
+  "engine_id": "session_aggregate",
+  "version": "1.0.0",
+  "description": "Session-level min/mean rules (reduces row autocorrelation).",
+  "granularity": "session",
+  "aggregations": [
+    "heart_rate_bpm:mean,max",
+    "hrv_rmssd_ms:min,mean",
+    "focus_index:min,mean"
+  ],
+  "rules": [
+    {
+      "id": "session_stress_signature",
+      "target": "physical_state",
+      "conditions": [
+        {
+          "field": "hrv_rmssd_ms_min",
+          "op": "<=",
+          "value": 41.0
+        },
+        {
+          "field": "mental_load_high_pct",
+          "op": ">=",
+          "value": 0.5
+        },
+        {
+          "field": "_or",
+          "conditions": [
+            {
+              "field": "heart_rate_bpm_max",
+              "op": ">=",
+              "value": 91.5
+            },
+            {
+              "field": "focus_index_min",
+              "op": "<=",
+              "value": 60.0
+            }
+          ]
+        }
+      ],
+      "output": "Stressed",
+      "explanation": "Session aggregates show sustained stress physiology."
+    }
+  ]
+}
